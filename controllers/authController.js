@@ -2,12 +2,12 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 const { sendVerificationEmail } = require("../utils/sendEmail");
 
-// 🔑 Generate JWT
+//  Generate JWT
 const generateToken = (id) => {
   return jwt.sign({ id }, process.env.JWT_SECRET, { expiresIn: "1d" });
 };
 
-// 📌 Signup (with profile pic upload)
+//  Signup (with profile pic upload)
 exports.signup = async (req, res) => {
   try {
     const { name, email, password, role } = req.body;
@@ -42,10 +42,10 @@ exports.signup = async (req, res) => {
   }
 };
 
-// 📌 Verify Email
+// Verify Email
 exports.verifyEmail = async (req, res) => {
   try {
-    const { token } = req.query; // example: ?token=abc123
+    const { token } = req.query; 
 
     const decoded = jwt.verify(token, process.env.JWT_SECRET);
     const user = await User.findById(decoded.id);
@@ -61,7 +61,7 @@ exports.verifyEmail = async (req, res) => {
   }
 };
 
-// 📌 Login
+//  Login
 exports.login = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -80,7 +80,7 @@ exports.login = async (req, res) => {
     const isMatch = await user.matchPassword(password);
     if (!isMatch) return res.status(400).json({ message: "Invalid credentials" });
 
-    // ✅ Return safe user data (no password)
+   
     res.json({
       _id: user._id,
       name: user.name,

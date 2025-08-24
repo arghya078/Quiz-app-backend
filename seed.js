@@ -15,24 +15,24 @@ const seedAdmin = async () => {
     const adminExists = await User.findOne({ email: "admin@example.com" });
 
     if (adminExists) {
-      console.log("⚠️ Admin already exists");
+      console.log(" Admin already exists");
       process.exit();
     }
 
     const admin = new User({
       name: "Arghya Admin",
       email: "admin@gmail.com",
-      password: "123456", // 🔒 will be hashed by pre("save") hook
+      password: "123456", 
       role: "Admin",
       isVerified: true,
     });
 
     await admin.save();
 
-    console.log("✅ Admin user created successfully");
+    console.log(" Admin user created successfully");
     process.exit();
   } catch (error) {
-    console.error("❌ Error seeding admin:", error.message);
+    console.error(" Error seeding admin:", error.message);
     process.exit(1);
   }
 };

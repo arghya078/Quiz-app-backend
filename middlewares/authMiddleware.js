@@ -1,7 +1,7 @@
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
-// ✅ Verify token & attach user
+//  Verify token & attach user
 exports.protect = async (req, res, next) => {
   let token;
 
@@ -34,7 +34,7 @@ exports.protect = async (req, res, next) => {
   }
 };
 
-// ✅ Role-based access (Admin only, or User/Admin)
+//  Role-based access (Admin only, or User/Admin)
 exports.authorize = (...roles) => {
   return (req, res, next) => {
     if (!roles.includes(req.user.role)) {

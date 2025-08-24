@@ -6,7 +6,7 @@ const router = express.Router();
 
 // 📌 Routes
 router.post("/signup", upload.single("profilePic"), signup);
-router.get("/verify-email", verifyEmail); // expects ?token=...
+router.get("/verify-email", verifyEmail); 
 router.post("/login", login);
 
 module.exports = router;

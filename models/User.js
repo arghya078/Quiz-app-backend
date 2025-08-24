@@ -25,18 +25,18 @@ const userSchema = new mongoose.Schema(
       default: "User",
     },
     profilePic: {
-      type: String, // URL or file path
+      type: String, 
       default: "",
     },
     isVerified: {
       type: Boolean,
-      default: false, // for email verification
+      default: false, 
     },
   },
   { timestamps: true }
 );
 
-// 🔒 Password Hashing Middleware
+// Password Hashing Middleware
 userSchema.pre("save", async function (next) {
   if (!this.isModified("password")) return next();
 
@@ -45,7 +45,7 @@ userSchema.pre("save", async function (next) {
   next();
 });
 
-// 🔑 Password Compare Method
+//  Password Compare Method
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };

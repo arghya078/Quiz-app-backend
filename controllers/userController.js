@@ -1,6 +1,6 @@
 const User = require("../models/User");
 
-// 📌 Get logged in user profile
+//  Get logged in user profile
 exports.getProfile = async (req, res) => {
   try {
     res.json({
@@ -16,7 +16,7 @@ exports.getProfile = async (req, res) => {
   }
 };
 
-// 📌 only Admin Get all users
+//  only Admin Get all users
 exports.getAllUsers = async (req, res) => {
   try {
     const users = await User.find().select("-password");
@@ -26,7 +26,7 @@ exports.getAllUsers = async (req, res) => {
   }
 };
 
-// 📌 Admin Get single user by ID
+//  Admin Get single user by ID
 exports.getUserById = async (req, res) => {
   try {
     const user = await User.findById(req.params.id).select("-password");
@@ -38,7 +38,7 @@ exports.getUserById = async (req, res) => {
   }
 };
 
-// 📌 User or Admin can only update their OWN profile
+//  User or Admin can only update their OWN profile
 exports.updateProfile = async (req, res) => {
   try {
     const user = await User.findById(req.user._id);
@@ -71,7 +71,7 @@ exports.updateProfile = async (req, res) => {
 };
 
 
-// 📌 Only admin Delete any user profile
+//  Only admin Delete any user profile
 exports.deleteUser = async (req, res) => {
   try {
     const user = await User.findByIdAndDelete(req.params.id);
